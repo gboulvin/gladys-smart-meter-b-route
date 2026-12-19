@@ -4,176 +4,305 @@
   "name": "Smart Meter B Route",
   "description": {
     "en": "Japanese Route B smart meters: instantaneous power and cumulative energy",
-    "fr": "Intégration Smart Meter B Route pour Gladys Assistant.",
-    "de": "Smart Meter B Route-Integration für Gladys Assistant.",
-    "es": "Integración de Smart Meter B Route para Gladys Assistant."
+    "fr": "Compteurs japonais Route B : puissance instantanée et énergie cumulée",
+    "de": "Japanische Route-B-Zähler: aktuelle Leistung und kumulierte Energie",
+    "es": "Contadores japoneses Route B: potencia instantánea y energía acumulada"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-smart-meter-b-route:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-smart-meter-b-route/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Plug a Wi-SUN USB dongle (BP35A1 / RL7023 type), expose it to the container, then enter the Route B ID and password sent by your electricity company.",
+        "fr": "Branchez une clé USB Wi-SUN (type BP35A1 / RL7023), exposez-la au conteneur, puis saisissez l'identifiant et le mot de passe Route B fournis par votre fournisseur.",
+        "de": "Stecken Sie einen Wi-SUN-USB-Dongle (Typ BP35A1 / RL7023) an, geben Sie ihn an den Container frei und tragen Sie Route-B-ID und Passwort Ihres Stromanbieters ein.",
+        "es": "Conecte un dongle USB Wi-SUN (tipo BP35A1 / RL7023), expóngalo al contenedor e introduzca el ID y la contraseña de Route B de su compañía eléctrica."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/route_b_smart_meter/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "serial_port",
+      "type": "string",
+      "label": {
+        "en": "Serial port",
+        "fr": "Port série",
+        "de": "Serieller Port",
+        "es": "Puerto serie"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Path of the dongle inside the container.",
+        "fr": "Chemin de la clé dans le conteneur.",
+        "de": "Pfad des Dongles im Container.",
+        "es": "Ruta del dongle dentro del contenedor."
+      },
+      "placeholder": {
+        "en": "e.g. /dev/ttyUSB0",
+        "fr": "ex. /dev/ttyUSB0",
+        "de": "z. B. /dev/ttyUSB0",
+        "es": "p. ej. /dev/ttyUSB0"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "/dev/ttyUSB0"
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "route_b_id",
+      "type": "secret",
+      "label": {
+        "en": "Route B ID",
+        "fr": "Identifiant Route B",
+        "de": "Route-B-ID",
+        "es": "ID de Route B"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "32 characters, given by your electricity company.",
+        "fr": "32 caractères, fournis par votre fournisseur d'électricité.",
+        "de": "32 Zeichen, von Ihrem Stromanbieter.",
+        "es": "32 caracteres, facilitados por su compañía eléctrica."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "route_b_password",
+      "type": "secret",
+      "label": {
+        "en": "Route B password",
+        "fr": "Mot de passe Route B",
+        "de": "Route-B-Passwort",
+        "es": "Contraseña de Route B"
+      },
+      "description": {
+        "en": "12 characters, given with the ID.",
+        "fr": "12 caractères, fournis avec l'identifiant.",
+        "de": "12 Zeichen, zusammen mit der ID.",
+        "es": "12 caracteres, facilitados con el ID."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the meter is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du compteur, en secondes (une minute minimum).",
+        "de": "Wie oft der Zähler gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del contador, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "power_threshold",
+      "type": "number",
+      "label": {
+        "en": "Power threshold (W)",
+        "fr": "Seuil de puissance (W)",
+        "de": "Leistungsschwelle (W)",
+        "es": "Umbral de potencia (W)"
+      },
+      "description": {
+        "en": "Fires the \"power threshold exceeded\" trigger above this power. 0 disables it.",
+        "fr": "Déclenche « seuil de puissance dépassé » au-dessus de cette puissance. 0 le désactive.",
+        "de": "Löst „Leistungsschwelle überschritten“ oberhalb dieser Leistung aus. 0 deaktiviert es.",
+        "es": "Activa «umbral de potencia superado» por encima de esta potencia. 0 lo desactiva."
+      },
+      "required": false,
+      "default": 0,
+      "min": 0,
+      "max": 60000
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 120
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "power_threshold_exceeded",
+      "label": {
+        "en": "Power threshold exceeded",
+        "fr": "Seuil de puissance dépassé",
+        "de": "Leistungsschwelle überschritten",
+        "es": "Umbral de potencia superado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The instantaneous power rose above the configured threshold.",
+        "fr": "La puissance instantanée a dépassé le seuil configuré.",
+        "de": "Die aktuelle Leistung hat die eingestellte Schwelle überschritten.",
+        "es": "La potencia instantánea superó el umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Power (W)",
+            "fr": "Puissance (W)",
+            "de": "Leistung (W)",
+            "es": "Potencia (W)"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (W)",
+            "fr": "Seuil (W)",
+            "de": "Schwelle (W)",
+            "es": "Umbral (W)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "meter_offline",
+      "label": {
+        "en": "Meter offline",
+        "fr": "Compteur hors ligne",
+        "de": "Zähler offline",
+        "es": "Contador sin conexión"
+      },
+      "description": {
+        "en": "The meter stopped answering after several reads.",
+        "fr": "Le compteur ne répond plus après plusieurs lectures.",
+        "de": "Der Zähler antwortet nach mehreren Versuchen nicht mehr.",
+        "es": "El contador dejó de responder tras varias lecturas."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "failures",
+          "type": "number",
+          "label": {
+            "en": "Failed reads",
+            "fr": "Lectures échouées",
+            "de": "Fehlgeschlagene Messungen",
+            "es": "Lecturas fallidas"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "read_meter_now",
+      "label": {
+        "en": "Read the meter now",
+        "fr": "Lire le compteur maintenant",
+        "de": "Zähler jetzt lesen",
+        "es": "Leer el contador ahora"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Reads the power and energy right away.",
+        "fr": "Lit tout de suite la puissance et l'énergie.",
+        "de": "Liest Leistung und Energie sofort.",
+        "es": "Lee la potencia y la energía de inmediato."
+      },
+      "timeout_seconds": 120,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Power (W)",
+            "fr": "Puissance (W)",
+            "de": "Leistung (W)",
+            "es": "Potencia (W)"
+          }
+        },
+        {
+          "key": "energy",
+          "type": "number",
+          "label": {
+            "en": "Energy (kWh)",
+            "fr": "Énergie (kWh)",
+            "de": "Energie (kWh)",
+            "es": "Energía (kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "meter_status",
+      "label": {
+        "en": "Smart meter",
+        "fr": "Compteur connecté",
+        "de": "Smart Meter",
+        "es": "Contador inteligente"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live power and energy, connection state and a read button.",
+        "fr": "Puissance et énergie en direct, état de la connexion, bouton de lecture.",
+        "de": "Leistung und Energie live, Verbindungsstatus und Lese-Schaltfläche.",
+        "es": "Potencia y energía en directo, estado de conexión y botón de lectura."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 120
     }
-  ]
+  ],
+  "countries": ["JP"]
 }

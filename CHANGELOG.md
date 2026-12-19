@@ -13,5 +13,13 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Smart Meter B Route integration, created from the Gladys JavaScript template.
+- Reading of a Japanese Route B smart meter through a Wi-SUN USB dongle (ECHONET Lite): instantaneous power, cumulative energy and R/T currents, as one device identified by the meter's serial number.
+- Scene triggers `power_threshold_exceeded` and `meter_offline`, scene action `read_meter_now` and dashboard widget `meter_status`.
+- Configuration: serial port, Route B ID and password (secrets), refresh interval and power threshold, with a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; `transports: local` and `countries: JP`.
+
+### Removed
+
+- The template's demo devices, Open-Meteo weather example, and their tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-smart-meter-b-route/commits/main

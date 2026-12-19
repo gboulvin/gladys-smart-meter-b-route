@@ -1,21 +1,34 @@
 # Smart Meter B Route
 
-Japanese Route B smart meters: instantaneous power and cumulative energy
+Reads a Japanese **Route B** smart electricity meter from Gladys: instantaneous power (W), cumulative energy (kWh) and the R/T phase currents (A). Everything stays on your local network: the meter is reached over Wi-SUN through a USB dongle.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Smart Meter B Route** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+1. Ask your electricity company for **Route B** service. They send a 32-character **ID** and a 12-character **password**.
+2. Plug a Wi-SUN USB dongle (ROHM BP35A1 / RL7023 type) into the machine running Gladys, within range of the meter.
+3. Expose the dongle to the integration container (for example `/dev/ttyUSB0`) and make sure the `node` user can read and write it.
+4. Install the integration from the Gladys store.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+- **Serial port**: path of the dongle in the container (default `/dev/ttyUSB0`).
+- **Route B ID** and **password**: stored as secrets.
+- **Refresh interval**: 60 to 3600 seconds.
+- **Power threshold**: power in W above which the scene trigger fires (0 disables it).
+
+Use **Test the connection**: joining the meter's network can take about a minute.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The meter appears in the Discovery screen once it has answered (serial-number based identifier, so it never changes). Add it to get power, energy and current history.
+
+### Scenes and dashboards
+
+- Trigger **Power threshold exceeded**: fires when the power crosses the threshold upward (variables: power, threshold).
+- Trigger **Meter offline**: fires once when the meter stops answering after 3 reads (variable: failed reads).
+- Scene action **Read the meter now**: returns the power and the energy.
+- Widget **Smart meter**: live power and energy, connection state, last read and a "Read now" button.
 
 ## Help
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-smart-meter-b-route/issues).
+Nothing is found: check the ID and password, and that the dongle is within range. The USB device must be readable by the container. Report problems on the GitHub repository of the integration.
