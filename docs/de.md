@@ -1,21 +1,34 @@
 # Smart Meter B Route
 
-Smart Meter B Route-Integration für Gladys Assistant.
+Liest einen japanischen **Route-B**-Stromzähler in Gladys aus: aktuelle Leistung (W), kumulierte Energie (kWh) und die Ströme der Phasen R/T (A). Alles bleibt im lokalen Netz: Der Zähler wird per Wi-SUN über einen USB-Dongle angesprochen.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Smart Meter B Route** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+1. Beantragen Sie den **Route-B**-Dienst bei Ihrem Stromanbieter. Sie erhalten eine 32-stellige **ID** und ein 12-stelliges **Passwort**.
+2. Stecken Sie einen Wi-SUN-USB-Dongle (Typ ROHM BP35A1 / RL7023) in den Rechner, auf dem Gladys läuft, in Reichweite des Zählers.
+3. Geben Sie den Dongle an den Container der Integration frei (z. B. `/dev/ttyUSB0`) und stellen Sie sicher, dass der Benutzer `node` ihn lesen und beschreiben darf.
+4. Installieren Sie die Integration aus dem Gladys-Store.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+- **Serieller Port**: Pfad des Dongles im Container (Standard `/dev/ttyUSB0`).
+- **Route-B-ID** und **Passwort**: werden als Geheimnisse gespeichert.
+- **Aktualisierungsintervall**: 60 bis 3600 Sekunden.
+- **Leistungsschwelle**: Leistung in W, ab der der Szenen-Auslöser feuert (0 deaktiviert ihn).
+
+Nutzen Sie **Verbindung testen**: Der Beitritt zum Netz des Zählers kann etwa eine Minute dauern.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Der Zähler erscheint im Erkennungsbildschirm, sobald er geantwortet hat (Kennung auf Basis der Seriennummer, daher stabil). Fügen Sie ihn hinzu, um Verläufe von Leistung, Energie und Strom zu erhalten.
+
+### Szenen und Dashboards
+
+- Auslöser **Leistungsschwelle überschritten**: feuert, wenn die Leistung die Schwelle nach oben überschreitet (Variablen: Leistung, Schwelle).
+- Auslöser **Zähler offline**: feuert einmal, wenn der Zähler nach 3 Messungen nicht mehr antwortet (Variable: fehlgeschlagene Messungen).
+- Szenen-Aktion **Zähler jetzt lesen**: liefert Leistung und Energie.
+- Widget **Smart Meter**: Leistung und Energie live, Verbindungsstatus, letzte Messung und Schaltfläche „Jetzt lesen“.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-smart-meter-b-route/issues).
+Es wird nichts gefunden: Prüfen Sie ID, Passwort und die Reichweite des Dongles. Das USB-Gerät muss für den Container lesbar sein. Probleme melden Sie im GitHub-Repository der Integration.

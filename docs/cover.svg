@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f2b46"/>
+  <circle cx="400" cy="190" r="120" fill="#16486f"/>
+  <rect x="320" y="110" width="160" height="160" rx="18" fill="#f4f7fa"/>
+  <rect x="340" y="130" width="120" height="50" rx="6" fill="#0f2b46"/>
+  <text x="400" y="167" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" fill="#7be0a4" text-anchor="middle">450 W</text>
+  <circle cx="365" cy="225" r="14" fill="none" stroke="#0f2b46" stroke-width="5"/>
+  <path d="M410 205 l-18 28 h16 l-6 24 l24 -34 h-16 z" fill="#f5b700"/>
+  <path d="M520 150 q40 40 0 80 M545 125 q62 65 0 130 M570 100 q84 90 0 180" fill="none" stroke="#7be0a4" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="392" font-family="DejaVu Sans, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle">Smart Meter B Route</text>
+  <text x="400" y="445" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#9fc3df" text-anchor="middle">Wi-SUN · ECHONET Lite · kWh</text>
+</svg>
